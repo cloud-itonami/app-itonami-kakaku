@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kakaku
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kakakupriceintelligence.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kakaku")
+  (:iri-base "https://itonami.cloud/ns/kakaku-price-intelligence#")
+
+  (class :kakaku-price-intelligence/Merchant
+    (:extends [:kotoba/Resource])
+    (:implements [:kakaku-price-intelligence/DomainGovernedArtifact])
+    (:primary-key :kakaku-price-intelligence/entityId)
+    (:required [:kakaku-price-intelligence/entityId :kakaku-price-intelligence/merchantName :kakaku-price-intelligence/registrationTimestamp :kakaku-price-intelligence/isActive :kakaku-price-intelligence/trustScore])
+    (:invariant "A merchant must have a valid DID identity and a unique entityId before any offers can be registered under it.")
+    (:meaning "governance"))
+
+  (class :kakaku-price-intelligence/Product
+    (:extends [:kotoba/Resource])
+    (:implements [:kakaku-price-intelligence/DomainGovernedArtifact])
+    (:primary-key :kakaku-price-intelligence/entityId)
+    (:required [:kakaku-price-intelligence/entityId :kakaku-price-intelligence/productName :kakaku-price-intelligence/categoryCode :kakaku-price-intelligence/registrationTimestamp :kakaku-price-intelligence/isActive])
+    (:invariant "Every offer must carry a sourceUrl and ingestTimestamp; offers without provenance metadata are rejected at ingest.")
+    (:meaning "audit"))
+
+  (class :kakaku-price-intelligence/Offer
+    (:extends [:kotoba/Resource])
+    (:implements [:kakaku-price-intelligence/DomainGovernedArtifact])
+    (:primary-key :kakaku-price-intelligence/entityId)
+    (:required [:kakaku-price-intelligence/entityId :kakaku-price-intelligence/sourceUrl :kakaku-price-intelligence/priceAmount :kakaku-price-intelligence/currencyCode :kakaku-price-intelligence/ingestTimestamp :kakaku-price-intelligence/isAvailable])
+    (:invariant "At most one SelectorRevision may be active at any time; activation of a new revision atomically deactivates the prior one.")
+    (:meaning "lifecycle"))
+
+  (class :kakaku-price-intelligence/SelectorRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:kakaku-price-intelligence/DomainGovernedArtifact])
+    (:primary-key :kakaku-price-intelligence/entityId)
+    (:required [:kakaku-price-intelligence/entityId :kakaku-price-intelligence/revisionLabel :kakaku-price-intelligence/activationTimestamp :kakaku-price-intelligence/isActive :kakaku-price-intelligence/matchConfidence])
+    (:invariant "PriceHistory records must be monotonically timestamped per product; out-of-order observations are quarantined.")
+    (:meaning "data-quality"))
+
+  (class :kakaku-price-intelligence/PriceHistory
+    (:extends [:kotoba/Resource])
+    (:implements [:kakaku-price-intelligence/DomainGovernedArtifact])
+    (:primary-key :kakaku-price-intelligence/entityId)
+    (:required [:kakaku-price-intelligence/entityId :kakaku-price-intelligence/observedPrice :kakaku-price-intelligence/observationTimestamp :kakaku-price-intelligence/isAnomalous :kakaku-price-intelligence/priceDelta])
+    (:invariant "An arbitrage signal is only emitted when the price delta between the highest and lowest offer for a product exceeds a configured threshold.")
+    (:meaning "governance"))
+
+  (class :kakaku-price-intelligence/SupplyDemandSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:kakaku-price-intelligence/DomainGovernedArtifact])
+    (:primary-key :kakaku-price-intelligence/entityId)
+    (:required [:kakaku-price-intelligence/entityId :kakaku-price-intelligence/supplyCount :kakaku-price-intelligence/demandIndex :kakaku-price-intelligence/signalTimestamp :kakaku-price-intelligence/isArbitrageDetected])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A computed signal representing the balance of supply and demand for a product across merchants."))
+
+  (relation :kakaku-price-intelligence/merchantListsOffer
+    (:from :kakaku-price-intelligence/Merchant)
+    (:to :kakaku-price-intelligence/Offer)
+    (:foreign-key :kakaku-price-intelligence/entityId))
+
+  (relation :kakaku-price-intelligence/offerCoversProduct
+    (:from :kakaku-price-intelligence/Offer)
+    (:to :kakaku-price-intelligence/Product)
+    (:foreign-key :kakaku-price-intelligence/entityId))
+
+  (relation :kakaku-price-intelligence/productHasPriceHistory
+    (:from :kakaku-price-intelligence/Product)
+    (:to :kakaku-price-intelligence/PriceHistory)
+    (:foreign-key :kakaku-price-intelligence/entityId))
+
+  (relation :kakaku-price-intelligence/selectorRevisionAppliedToOffer
+    (:from :kakaku-price-intelligence/SelectorRevision)
+    (:to :kakaku-price-intelligence/Offer)
+    (:foreign-key :kakaku-price-intelligence/entityId))
+
+  (relation :kakaku-price-intelligence/productGeneratesSignal
+    (:from :kakaku-price-intelligence/Product)
+    (:to :kakaku-price-intelligence/SupplyDemandSignal)
+    (:foreign-key :kakaku-price-intelligence/entityId))
+
+  (action :kakaku-price-intelligence/register-merchant
+    (:target :kakaku-price-intelligence/Merchant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score."))
+
+  (action :kakaku-price-intelligence/ingest-offer-from-url
+    (:target :kakaku-price-intelligence/Offer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Scrapes and ingests a product offer from an external merchant URL using the active selector revision."))
+
+  (action :kakaku-price-intelligence/activate-selector-revision
+    (:target :kakaku-price-intelligence/SelectorRevision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a selector revision to active status, deactivating the previous revision."))
+
+  (action :kakaku-price-intelligence/compare-offers
+    (:target :kakaku-price-intelligence/Offer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compares multiple offers for the same product across merchants to identify the best available price."))
+
+  (action :kakaku-price-intelligence/match-candidate
+    (:target :kakaku-price-intelligence/SupplyDemandSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates supply-demand signals to detect arbitrage opportunities and match candidate products for ranking."))
+
+)
