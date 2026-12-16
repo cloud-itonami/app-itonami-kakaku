@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerMerchant {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,11 +59,23 @@ export namespace registerMerchant {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registrationTimestamp: {
       displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     trustScore: {
       displayName: 'TrustScore';
@@ -80,9 +98,11 @@ export namespace registerMerchant {
   };
 
   /**
-   * Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score.
+   * Registers a new merchant entity on the Kakaku platform, establishing the merchant's identity and initial trust score.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,7 +117,11 @@ export namespace registerMerchant {
 
     readonly merchantName: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trustScore?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerMerchant {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score.
+     * Registers a new merchant entity on the Kakaku platform, establishing the merchant's identity and initial trust score.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerMerchant.Params,
@@ -124,12 +148,13 @@ export namespace registerMerchant {
 }
 
 /**
- * Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score.
+ * Registers a new merchant entity on the Kakaku platform, establishing the merchant's identity and initial trust score.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -137,7 +162,9 @@ export namespace registerMerchant {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
  * @param {ActionParam.PrimitiveType<"string">} merchantName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [trustScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace registerMerchant {
 export interface registerMerchant extends ActionDefinition<registerMerchant.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerMerchant';
-    description: 'Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score.';
+    description: "Registers a new merchant entity on the Kakaku platform, establishing the merchant's identity and initial trust score.";
     displayName: 'Register Merchant';
     modifiedEntities: {
       Merchant: {

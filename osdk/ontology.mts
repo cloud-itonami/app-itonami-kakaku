@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kakaku under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objMerchant = defineObject({
   apiName: "Merchant",
   displayName: "Merchant",
   pluralDisplayName: "Merchants",
-  description: "A registered commercial entity that lists products and offers on the Kakaku platform.",
+  description: "A registered commercial entity that publishes product offers on the Kakaku platform.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,10 +138,13 @@ export const objMerchant = defineObject({
     registrationTimestamp: ts(),
     isActive: bool(),
     trustScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +154,7 @@ export const objProduct = defineObject({
   apiName: "Product",
   displayName: "Product",
   pluralDisplayName: "Products",
-  description: "A catalog item that can be offered by multiple merchants and tracked across price history.",
+  description: "A cataloged product item that merchants offer for sale, with canonical attributes and category metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,10 +164,13 @@ export const objProduct = defineObject({
     categoryCode: str(),
     registrationTimestamp: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,44 +180,23 @@ export const objOffer = defineObject({
   apiName: "Offer",
   displayName: "Offer",
   pluralDisplayName: "Offers",
-  description: "A price listing by a merchant for a specific product, ingested from URLs or submitted directly.",
+  description: "A price offer published by a merchant for a specific product, subject to validation and ingestion governance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceUrl: str(),
-    priceAmount: dbl(),
+    offerPrice: dbl(),
     currencyCode: str(),
-    ingestTimestamp: ts(),
-    isAvailable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSelectorRevision = defineObject({
-  apiName: "SelectorRevision",
-  displayName: "Selector Revision",
-  pluralDisplayName: "Selector Revisions",
-  description: "A versioned revision of a scraping or matching selector used to extract offer data from merchant pages.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    revisionLabel: str(),
-    activationTimestamp: ts(),
-    isActive: bool(),
-    matchConfidence: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ingestionTimestamp: ts(),
+    sourceUrl: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,7 +206,7 @@ export const objPriceHistory = defineObject({
   apiName: "PriceHistory",
   displayName: "Price History",
   pluralDisplayName: "Price Historys",
-  description: "A time-series record of price observations for a product, used for trend analysis and arbitrage detection.",
+  description: "A time-series record of observed price points for a product, enabling trend analysis and arbitrage detection.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -186,11 +215,38 @@ export const objPriceHistory = defineObject({
     observedPrice: dbl(),
     observationTimestamp: ts(),
     isAnomalous: bool(),
-    priceDelta: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSelectorRevision = defineObject({
+  apiName: "SelectorRevision",
+  displayName: "Selector Revision",
+  pluralDisplayName: "Selector Revisions",
+  description: "A versioned revision of the offer selector logic, governing which offers are admitted into the comparison pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    revisionNumber: int(),
+    activationTimestamp: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,7 +256,7 @@ export const objSupplyDemandSignal = defineObject({
   apiName: "SupplyDemandSignal",
   displayName: "Supply-Demand Signal",
   pluralDisplayName: "Supply-Demand Signals",
-  description: "A computed signal representing the balance of supply and demand for a product across merchants.",
+  description: "An aggregated signal reflecting market supply and demand conditions for a product category, used for arbitrage and ranking decisions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -208,34 +264,37 @@ export const objSupplyDemandSignal = defineObject({
     entityId: str(),
     supplyCount: int(),
     demandIndex: dbl(),
-    signalTimestamp: ts(),
+    aggregationTimestamp: ts(),
     isArbitrageDetected: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkMerchantListsOffer = defineLink({
-  apiName: "merchantListsOffer",
+export const linkMerchantPublishesOffer = defineLink({
+  apiName: "merchantPublishesOffer",
   one: {
     object: objMerchant,
     metadata: {
-      apiName: "offers",
-      displayName: "offers",
-      pluralDisplayName: "offers",
+      apiName: "publishedOffers",
+      displayName: "publishedOffers",
+      pluralDisplayName: "publishedOffers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objOffer,
     metadata: {
-      apiName: "merchant",
-      displayName: "merchant",
-      pluralDisplayName: "merchant",
+      apiName: "publishingMerchant",
+      displayName: "publishingMerchant",
+      pluralDisplayName: "publishingMerchant",
       visibility: "NORMAL",
     },
   },
@@ -247,26 +306,26 @@ export const linkOfferCoversProduct = defineLink({
   one: {
     object: objOffer,
     metadata: {
-      apiName: "products",
-      displayName: "products",
-      pluralDisplayName: "products",
+      apiName: "coveredProducts",
+      displayName: "coveredProducts",
+      pluralDisplayName: "coveredProducts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProduct,
     metadata: {
-      apiName: "offer",
-      displayName: "offer",
-      pluralDisplayName: "offer",
+      apiName: "coveringOffers",
+      displayName: "coveringOffers",
+      pluralDisplayName: "coveringOffers",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProductHasPriceHistory = defineLink({
-  apiName: "productHasPriceHistory",
+export const linkProductAccumulatesPriceHistory = defineLink({
+  apiName: "productAccumulatesPriceHistory",
   one: {
     object: objProduct,
     metadata: {
@@ -279,66 +338,112 @@ export const linkProductHasPriceHistory = defineLink({
   toMany: {
     object: objPriceHistory,
     metadata: {
-      apiName: "product",
-      displayName: "product",
-      pluralDisplayName: "product",
+      apiName: "trackedProduct",
+      displayName: "trackedProduct",
+      pluralDisplayName: "trackedProduct",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSelectorRevisionAppliedToOffer = defineLink({
-  apiName: "selectorRevisionAppliedToOffer",
+export const linkSelectorRevisionGovernsOfferPipeline = defineLink({
+  apiName: "selectorRevisionGovernsOfferPipeline",
   one: {
     object: objSelectorRevision,
     metadata: {
-      apiName: "ingestedOffers",
-      displayName: "ingestedOffers",
-      pluralDisplayName: "ingestedOffers",
+      apiName: "governedOffers",
+      displayName: "governedOffers",
+      pluralDisplayName: "governedOffers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objOffer,
     metadata: {
-      apiName: "appliedRevision",
-      displayName: "appliedRevision",
-      pluralDisplayName: "appliedRevision",
+      apiName: "governingRevision",
+      displayName: "governingRevision",
+      pluralDisplayName: "governingRevision",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProductGeneratesSignal = defineLink({
-  apiName: "productGeneratesSignal",
+export const linkProductDrivesSupplyDemandSignal = defineLink({
+  apiName: "productDrivesSupplyDemandSignal",
   one: {
     object: objProduct,
     metadata: {
-      apiName: "signals",
-      displayName: "signals",
-      pluralDisplayName: "signals",
+      apiName: "derivedSignals",
+      displayName: "derivedSignals",
+      pluralDisplayName: "derivedSignals",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSupplyDemandSignal,
     metadata: {
-      apiName: "product",
-      displayName: "product",
-      pluralDisplayName: "product",
+      apiName: "drivingProduct",
+      displayName: "drivingProduct",
+      pluralDisplayName: "drivingProduct",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kakakuPriceIntelligenceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kakakuPriceIntelligenceGovernedRecords",
+      displayName: "kakakuPriceIntelligenceGovernedRecords",
+      pluralDisplayName: "kakakuPriceIntelligenceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMerchant,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kakakuPriceIntelligenceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kakakuPriceIntelligenceDomainItems",
+      displayName: "kakakuPriceIntelligenceDomainItems",
+      pluralDisplayName: "kakakuPriceIntelligenceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMerchant,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterMerchant = defineCreateObjectAction({
   objectType: objMerchant,
   apiName: "register-merchant",
   displayName: "Register Merchant",
-  description: "Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score.",
+  description: "Registers a new merchant entity on the Kakaku platform, establishing the merchant's identity and initial trust score.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -357,13 +462,13 @@ export const actionIngestOfferFromUrl = defineCreateObjectAction({
   objectType: objOffer,
   apiName: "ingest-offer-from-url",
   displayName: "Ingest Offer From URL",
-  description: "Scrapes and ingests a product offer from an external merchant URL using the active selector revision.",
+  description: "Ingests a product offer from an external merchant URL, applying validation digest and egress-permitted governance checks before admission.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceUrl: reqStr(),
-    priceAmount: reqDbl(),
+    offerPrice: reqDbl(),
     currencyCode: reqStr(),
+    ingestionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,11 +481,11 @@ export const actionActivateSelectorRevision = defineCreateObjectAction({
   objectType: objSelectorRevision,
   apiName: "activate-selector-revision",
   displayName: "Activate Selector Revision",
-  description: "Promotes a selector revision to active status, deactivating the previous revision.",
+  description: "Activates a specific selector revision, making it the governing revision for the offer admission pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    revisionLabel: reqStr(),
+    revisionNumber: reqInt(),
     activationTimestamp: reqTs(),
     isActive: reqBool(),
     egressPermitted: reqBool(),
@@ -395,13 +500,13 @@ export const actionCompareOffers = defineCreateObjectAction({
   objectType: objOffer,
   apiName: "compare-offers",
   displayName: "Compare Offers",
-  description: "Compares multiple offers for the same product across merchants to identify the best available price.",
+  description: "Compares multiple offers for the same product across merchants, producing a ranked comparison with price-history context.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceUrl: reqStr(),
-    priceAmount: reqDbl(),
+    offerPrice: reqDbl(),
     currencyCode: reqStr(),
+    ingestionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -411,16 +516,16 @@ export const actionCompareOffers = defineCreateObjectAction({
 });
 
 export const actionMatchCandidate = defineCreateObjectAction({
-  objectType: objSupplyDemandSignal,
+  objectType: objOffer,
   apiName: "match-candidate",
   displayName: "Match Candidate",
-  description: "Evaluates supply-demand signals to detect arbitrage opportunities and match candidate products for ranking.",
+  description: "Matches a candidate offer against existing offers using selector revision criteria and supply-demand signal thresholds.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    supplyCount: reqInt(),
-    demandIndex: reqDbl(),
-    signalTimestamp: reqTs(),
+    offerPrice: reqDbl(),
+    currencyCode: reqStr(),
+    ingestionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

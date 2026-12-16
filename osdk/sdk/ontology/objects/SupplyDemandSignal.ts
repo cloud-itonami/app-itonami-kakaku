@@ -17,6 +17,8 @@ import type {
 
 export namespace SupplyDemandSignal {
   export type PropertyKeys =
+    | 'aggregationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'demandIndex'
     | 'egressPermitted'
@@ -24,16 +26,29 @@ export namespace SupplyDemandSignal {
     | 'executionMode'
     | 'governanceStatus'
     | 'isArbitrageDetected'
-    | 'signalTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'supplyCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly product: $SingleLinkAccessor<Product>;
+    readonly drivingProduct: $SingleLinkAccessor<Product>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AggregationTimestamp'
+     */
+    readonly aggregationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +94,15 @@ export namespace SupplyDemandSignal {
     /**
      *   property status: active
      *
-     *   display name: 'SignalTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signalTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
     strictProps: SupplyDemandSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupplyDemandSignal';
-    description: 'A computed signal representing the balance of supply and demand for a product across merchants.';
+    description: 'An aggregated signal reflecting market supply and demand conditions for a product category, used for arbitrage and ranking decisions.';
     displayName: 'Supply-Demand Signal';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,30 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      product: $ObjectMetadata.Link<Product, false>;
+      drivingProduct: $ObjectMetadata.Link<Product, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AggregationTimestamp'
+       */
+      aggregationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +229,15 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SignalTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      signalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -19,26 +19,34 @@ import type {
 
 export namespace Offer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currencyCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestTimestamp'
-    | 'isAvailable'
-    | 'priceAmount'
+    | 'ingestionTimestamp'
+    | 'offerPrice'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedRevision: $SingleLinkAccessor<SelectorRevision>;
-    readonly merchant: $SingleLinkAccessor<Merchant>;
-    readonly products: Product.ObjectSet;
+    readonly coveredProducts: Product.ObjectSet;
+    readonly governingRevision: $SingleLinkAccessor<SelectorRevision>;
+    readonly publishingMerchant: $SingleLinkAccessor<Merchant>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +86,27 @@ export namespace Offer {
     /**
      *   property status: active
      *
-     *   display name: 'IngestTimestamp'
+     *   display name: 'IngestionTimestamp'
      */
-    readonly ingestTimestamp: $PropType['timestamp'] | undefined;
+    readonly ingestionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'OfferPrice'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly offerPrice: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriceAmount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priceAmount: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface Offer extends $ObjectTypeDefinition {
     strictProps: Offer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Offer';
-    description: 'A price listing by a merchant for a specific product, ingested from URLs or submitted directly.';
+    description: 'A price offer published by a merchant for a specific product, subject to validation and ingestion governance.';
     displayName: 'Offer';
     icon: {
       type: 'blueprint';
@@ -150,20 +164,26 @@ export interface Offer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedRevision: $ObjectMetadata.Link<SelectorRevision, false>;
-      merchant: $ObjectMetadata.Link<Merchant, false>;
-      products: $ObjectMetadata.Link<Product, true>;
+      coveredProducts: $ObjectMetadata.Link<Product, true>;
+      governingRevision: $ObjectMetadata.Link<SelectorRevision, false>;
+      publishingMerchant: $ObjectMetadata.Link<Merchant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,27 @@ export interface Offer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestTimestamp'
+       *   display name: 'IngestionTimestamp'
        */
-      ingestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ingestionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'OfferPrice'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      offerPrice: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriceAmount'
+       *   display name: 'OntologyVerificationState'
        */
-      priceAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

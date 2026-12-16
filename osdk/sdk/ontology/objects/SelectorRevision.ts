@@ -18,19 +18,21 @@ import type {
 export namespace SelectorRevision {
   export type PropertyKeys =
     | 'activationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'matchConfidence'
-    | 'revisionLabel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestedOffers: Offer.ObjectSet;
+    readonly governedOffers: Offer.ObjectSet;
   }
 
   export interface Props {
@@ -40,6 +42,12 @@ export namespace SelectorRevision {
      *   display name: 'ActivationTimestamp'
      */
     readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +87,21 @@ export namespace SelectorRevision {
     /**
      *   property status: active
      *
-     *   display name: 'MatchConfidence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matchConfidence: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevisionNumber'
+     */
+    readonly revisionNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface SelectorRevision extends $ObjectTypeDefinition {
     strictProps: SelectorRevision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SelectorRevision';
-    description: 'A versioned revision of a scraping or matching selector used to extract offer data from merchant pages.';
+    description: 'A versioned revision of the offer selector logic, governing which offers are admitted into the comparison pipeline.';
     displayName: 'Selector Revision';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface SelectorRevision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestedOffers: $ObjectMetadata.Link<Offer, true>;
+      governedOffers: $ObjectMetadata.Link<Offer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,6 +171,12 @@ export interface SelectorRevision extends $ObjectTypeDefinition {
        *   display name: 'ActivationTimestamp'
        */
       activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +216,21 @@ export interface SelectorRevision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatchConfidence'
+       *   display name: 'OntologyVerificationState'
        */
-      matchConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevisionNumber'
+       */
+      revisionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

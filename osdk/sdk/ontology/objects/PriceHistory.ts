@@ -17,6 +17,7 @@ import type {
 
 export namespace PriceHistory {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,15 +26,22 @@ export namespace PriceHistory {
     | 'isAnomalous'
     | 'observationTimestamp'
     | 'observedPrice'
-    | 'priceDelta'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly product: $SingleLinkAccessor<Product>;
+    readonly trackedProduct: $SingleLinkAccessor<Product>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +93,15 @@ export namespace PriceHistory {
     /**
      *   property status: active
      *
-     *   display name: 'PriceDelta'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priceDelta: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface PriceHistory extends $ObjectTypeDefinition {
     strictProps: PriceHistory.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PriceHistory';
-    description: 'A time-series record of price observations for a product, used for trend analysis and arbitrage detection.';
+    description: 'A time-series record of observed price points for a product, enabling trend analysis and arbitrage detection.';
     displayName: 'Price History';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface PriceHistory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      product: $ObjectMetadata.Link<Product, false>;
+      trackedProduct: $ObjectMetadata.Link<Product, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +222,15 @@ export interface PriceHistory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PriceDelta'
+       *   display name: 'OntologyVerificationState'
        */
-      priceDelta: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

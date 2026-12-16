@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace compareOffers {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,28 +53,34 @@ export namespace compareOffers {
       nullable: false;
       type: 'string';
     };
-    ingestTimestamp: {
-      displayName: 'IngestTimestamp';
+    ingestionTimestamp: {
+      displayName: 'IngestionTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    isAvailable: {
-      displayName: 'IsAvailable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    priceAmount: {
-      displayName: 'PriceAmount';
+    offerPrice: {
+      displayName: 'OfferPrice';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sourceUrl: {
       displayName: 'SourceUrl';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +98,11 @@ export namespace compareOffers {
   };
 
   /**
-   * Compares multiple offers for the same product across merchants to identify the best available price.
+   * Compares multiple offers for the same product across merchants, producing a ranked comparison with price-history context.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly currencyCode: ActionParam.PrimitiveType<'string'>;
@@ -101,13 +115,15 @@ export namespace compareOffers {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ingestionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly offerPrice: ActionParam.PrimitiveType<'double'>;
 
-    readonly priceAmount: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceUrl?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace compareOffers {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compares multiple offers for the same product across merchants to identify the best available price.
+     * Compares multiple offers for the same product across merchants, producing a ranked comparison with price-history context.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compareOffers.Params,
@@ -132,29 +148,31 @@ export namespace compareOffers {
 }
 
 /**
- * Compares multiple offers for the same product across merchants to identify the best available price.
+ * Compares multiple offers for the same product across merchants, producing a ranked comparison with price-history context.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [ingestTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"double">} priceAmount
- * @param {ActionParam.PrimitiveType<"string">} sourceUrl
+ * @param {ActionParam.PrimitiveType<"timestamp">} ingestionTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} offerPrice
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceUrl]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface compareOffers extends ActionDefinition<compareOffers.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compareOffers';
-    description: 'Compares multiple offers for the same product across merchants to identify the best available price.';
+    description: 'Compares multiple offers for the same product across merchants, producing a ranked comparison with price-history context.';
     displayName: 'Compare Offers';
     modifiedEntities: {
       Offer: {

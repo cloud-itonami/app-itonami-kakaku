@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-selector-revision": {
       "apiName": "activate-selector-revision",
-      "description": "Promotes a selector revision to active status, deactivating the previous revision.",
+      "description": "Activates a specific selector revision, making it the governing revision for the offer admission pipeline.",
       "displayName": "Activate Selector Revision",
       "operations": [
         {
@@ -18,6 +18,15 @@
           "description": "",
           "displayName": "ActivationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,21 +127,30 @@
           "required": true,
           "typeClasses": []
         },
-        "matchConfidence": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MatchConfidence",
-          "required": false,
-          "typeClasses": []
-        },
-        "revisionLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RevisionLabel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revisionNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RevisionNumber",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +178,7 @@
     },
     "compare-offers": {
       "apiName": "compare-offers",
-      "description": "Compares multiple offers for the same product across merchants to identify the best available price.",
+      "description": "Compares multiple offers for the same product across merchants, producing a ranked comparison with price-history context.",
       "displayName": "Compare Offers",
       "operations": [
         {
@@ -169,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,31 +294,40 @@
             }
           }
         },
-        "ingestTimestamp": {
+        "ingestionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestTimestamp",
-          "required": false,
+          "displayName": "IngestionTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "isAvailable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAvailable",
-          "required": false,
-          "typeClasses": []
-        },
-        "priceAmount": {
+        "offerPrice": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PriceAmount",
+          "displayName": "OfferPrice",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceUrl": {
@@ -300,7 +336,7 @@
           },
           "description": "",
           "displayName": "SourceUrl",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,7 +363,7 @@
     },
     "ingest-offer-from-url": {
       "apiName": "ingest-offer-from-url",
-      "description": "Scrapes and ingests a product offer from an external merchant URL using the active selector revision.",
+      "description": "Ingests a product offer from an external merchant URL, applying validation digest and egress-permitted governance checks before admission.",
       "displayName": "Ingest Offer From URL",
       "operations": [
         {
@@ -336,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,31 +479,40 @@
             }
           }
         },
-        "ingestTimestamp": {
+        "ingestionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestTimestamp",
-          "required": false,
+          "displayName": "IngestionTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "isAvailable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAvailable",
-          "required": false,
-          "typeClasses": []
-        },
-        "priceAmount": {
+        "offerPrice": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PriceAmount",
+          "displayName": "OfferPrice",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceUrl": {
@@ -467,7 +521,7 @@
           },
           "description": "",
           "displayName": "SourceUrl",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,15 +548,24 @@
     },
     "match-candidate": {
       "apiName": "match-candidate",
-      "description": "Evaluates supply-demand signals to detect arbitrage opportunities and match candidate products for ranking.",
+      "description": "Matches a candidate offer against existing offers using selector revision criteria and supply-demand signal thresholds.",
       "displayName": "Match Candidate",
       "operations": [
         {
-          "objectTypeApiName": "SupplyDemandSignal",
+          "objectTypeApiName": "Offer",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -512,12 +575,12 @@
           "required": true,
           "typeClasses": []
         },
-        "demandIndex": {
+        "currencyCode": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DemandIndex",
+          "displayName": "CurrencyCode",
           "required": true,
           "typeClasses": []
         },
@@ -601,31 +664,49 @@
             }
           }
         },
-        "isArbitrageDetected": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsArbitrageDetected",
-          "required": false,
-          "typeClasses": []
-        },
-        "signalTimestamp": {
+        "ingestionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SignalTimestamp",
+          "displayName": "IngestionTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "supplyCount": {
+        "offerPrice": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "SupplyCount",
+          "displayName": "OfferPrice",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUrl",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,7 +733,7 @@
     },
     "register-merchant": {
       "apiName": "register-merchant",
-      "description": "Registers a new merchant entity on the Kakaku platform with a unique identity and initial trust score.",
+      "description": "Registers a new merchant entity on the Kakaku platform, establishing the merchant's identity and initial trust score.",
       "displayName": "Register Merchant",
       "operations": [
         {
@@ -661,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,6 +858,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -775,6 +874,15 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "trustScore": {
@@ -811,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kakaku under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Merchant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,11 +1030,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "offers",
+          "apiName": "publishedOffers",
           "cardinality": "MANY",
-          "displayName": "offers",
-          "linkTypeRid": "ri.Merchant.merchant-lists-offer.Offer",
+          "displayName": "publishedOffers",
+          "linkTypeRid": "ri.Merchant.merchant-publishes-offer.Offer",
           "objectTypeApiName": "Offer",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kakaku-price-intelligence-to-repository-anchor.Merchant",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kakaku-price-intelligence-to-canonical-parent.Merchant",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -942,7 +1060,7 @@
         "aliases": [],
         "apiName": "Merchant",
         "datasources": [],
-        "description": "A registered commercial entity that lists products and offers on the Kakaku platform.",
+        "description": "A registered commercial entity that publishes product offers on the Kakaku platform.",
         "displayName": "Merchant",
         "icon": {
           "color": "#2D72D2",
@@ -952,6 +1070,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Merchant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1036,12 +1166,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Merchant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.Merchant.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Merchant.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1094,7 +1248,7 @@
     "Offer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1103,28 +1257,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "merchant",
+          "apiName": "publishingMerchant",
           "cardinality": "ONE",
-          "displayName": "merchant",
+          "displayName": "publishingMerchant",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Merchant.merchant-lists-offer.Offer",
+          "linkTypeRid": "ri.Merchant.merchant-publishes-offer.Offer",
           "objectTypeApiName": "Merchant",
           "status": "ACTIVE"
         },
         {
-          "apiName": "products",
+          "apiName": "coveredProducts",
           "cardinality": "MANY",
-          "displayName": "products",
+          "displayName": "coveredProducts",
           "linkTypeRid": "ri.Offer.offer-covers-product.Product",
           "objectTypeApiName": "Product",
           "status": "ACTIVE"
         },
         {
-          "apiName": "appliedRevision",
+          "apiName": "governingRevision",
           "cardinality": "ONE",
-          "displayName": "appliedRevision",
+          "displayName": "governingRevision",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SelectorRevision.selector-revision-applied-to-offer.Offer",
+          "linkTypeRid": "ri.SelectorRevision.selector-revision-governs-offer-pipeline.Offer",
           "objectTypeApiName": "SelectorRevision",
           "status": "ACTIVE"
         }
@@ -1133,7 +1287,7 @@
         "aliases": [],
         "apiName": "Offer",
         "datasources": [],
-        "description": "A price listing by a merchant for a specific product, ingested from URLs or submitted directly.",
+        "description": "A price offer published by a merchant for a specific product, subject to validation and ingestion governance.",
         "displayName": "Offer",
         "icon": {
           "color": "#2D72D2",
@@ -1143,6 +1297,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Offer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1215,36 +1381,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestTimestamp": {
+          "ingestionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IngestTimestamp",
-            "rid": "ri.Offer.ingestTimestamp",
+            "displayName": "IngestionTimestamp",
+            "rid": "ri.Offer.ingestionTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAvailable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAvailable",
-            "rid": "ri.Offer.isAvailable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "priceAmount": {
+          "offerPrice": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PriceAmount",
-            "rid": "ri.Offer.priceAmount",
+            "displayName": "OfferPrice",
+            "rid": "ri.Offer.offerPrice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Offer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Offer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1297,7 +1475,7 @@
     "PriceHistory": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1306,11 +1484,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "product",
+          "apiName": "trackedProduct",
           "cardinality": "ONE",
-          "displayName": "product",
+          "displayName": "trackedProduct",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Product.product-has-price-history.PriceHistory",
+          "linkTypeRid": "ri.Product.product-accumulates-price-history.PriceHistory",
           "objectTypeApiName": "Product",
           "status": "ACTIVE"
         }
@@ -1319,7 +1497,7 @@
         "aliases": [],
         "apiName": "PriceHistory",
         "datasources": [],
-        "description": "A time-series record of price observations for a product, used for trend analysis and arbitrage detection.",
+        "description": "A time-series record of observed price points for a product, enabling trend analysis and arbitrage detection.",
         "displayName": "Price History",
         "icon": {
           "color": "#2D72D2",
@@ -1329,6 +1507,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PriceHistory.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1425,12 +1615,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priceDelta": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PriceDelta",
-            "rid": "ri.PriceHistory.priceDelta",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PriceHistory.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PriceHistory.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1471,7 +1673,7 @@
     "Product": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1480,9 +1682,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "offer",
+          "apiName": "coveringOffers",
           "cardinality": "ONE",
-          "displayName": "offer",
+          "displayName": "coveringOffers",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Offer.offer-covers-product.Product",
           "objectTypeApiName": "Offer",
@@ -1492,15 +1694,15 @@
           "apiName": "priceHistoryRecords",
           "cardinality": "MANY",
           "displayName": "priceHistoryRecords",
-          "linkTypeRid": "ri.Product.product-has-price-history.PriceHistory",
+          "linkTypeRid": "ri.Product.product-accumulates-price-history.PriceHistory",
           "objectTypeApiName": "PriceHistory",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signals",
+          "apiName": "derivedSignals",
           "cardinality": "MANY",
-          "displayName": "signals",
-          "linkTypeRid": "ri.Product.product-generates-signal.SupplyDemandSignal",
+          "displayName": "derivedSignals",
+          "linkTypeRid": "ri.Product.product-drives-supply-demand-signal.SupplyDemandSignal",
           "objectTypeApiName": "SupplyDemandSignal",
           "status": "ACTIVE"
         }
@@ -1509,7 +1711,7 @@
         "aliases": [],
         "apiName": "Product",
         "datasources": [],
-        "description": "A catalog item that can be offered by multiple merchants and tracked across price history.",
+        "description": "A cataloged product item that merchants offer for sale, with canonical attributes and category metadata.",
         "displayName": "Product",
         "icon": {
           "color": "#2D72D2",
@@ -1519,6 +1721,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Product.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "categoryCode": {
             "dataType": {
               "type": "string"
@@ -1603,6 +1817,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Product.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "productName": {
             "dataType": {
               "type": "string"
@@ -1621,6 +1847,18 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.Product.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Product.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1661,7 +1899,7 @@
     "SelectorRevision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1670,10 +1908,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "ingestedOffers",
+          "apiName": "governedOffers",
           "cardinality": "MANY",
-          "displayName": "ingestedOffers",
-          "linkTypeRid": "ri.SelectorRevision.selector-revision-applied-to-offer.Offer",
+          "displayName": "governedOffers",
+          "linkTypeRid": "ri.SelectorRevision.selector-revision-governs-offer-pipeline.Offer",
           "objectTypeApiName": "Offer",
           "status": "ACTIVE"
         }
@@ -1682,7 +1920,7 @@
         "aliases": [],
         "apiName": "SelectorRevision",
         "datasources": [],
-        "description": "A versioned revision of a scraping or matching selector used to extract offer data from merchant pages.",
+        "description": "A versioned revision of the offer selector logic, governing which offers are admitted into the comparison pipeline.",
         "displayName": "Selector Revision",
         "icon": {
           "color": "#2D72D2",
@@ -1698,6 +1936,18 @@
             },
             "displayName": "ActivationTimestamp",
             "rid": "ri.SelectorRevision.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SelectorRevision.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1776,24 +2026,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchConfidence": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MatchConfidence",
-            "rid": "ri.SelectorRevision.matchConfidence",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SelectorRevision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "revisionLabel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RevisionLabel",
-            "rid": "ri.SelectorRevision.revisionLabel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SelectorRevision.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revisionNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RevisionNumber",
+            "rid": "ri.SelectorRevision.revisionNumber",
             "status": {
               "type": "active"
             },
@@ -1834,7 +2096,7 @@
     "SupplyDemandSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1843,11 +2105,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "product",
+          "apiName": "drivingProduct",
           "cardinality": "ONE",
-          "displayName": "product",
+          "displayName": "drivingProduct",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Product.product-generates-signal.SupplyDemandSignal",
+          "linkTypeRid": "ri.Product.product-drives-supply-demand-signal.SupplyDemandSignal",
           "objectTypeApiName": "Product",
           "status": "ACTIVE"
         }
@@ -1856,7 +2118,7 @@
         "aliases": [],
         "apiName": "SupplyDemandSignal",
         "datasources": [],
-        "description": "A computed signal representing the balance of supply and demand for a product across merchants.",
+        "description": "An aggregated signal reflecting market supply and demand conditions for a product category, used for arbitrage and ranking decisions.",
         "displayName": "Supply-Demand Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1866,6 +2128,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "aggregationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AggregationTimestamp",
+            "rid": "ri.SupplyDemandSignal.aggregationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplyDemandSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1950,12 +2236,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SignalTimestamp",
-            "rid": "ri.SupplyDemandSignal.signalTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplyDemandSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplyDemandSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2004,54 +2302,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kakakuPriceIntelligenceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kakakuPriceIntelligenceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kakaku-price-intelligence-to-repository-anchor.Merchant",
+          "objectTypeApiName": "Merchant",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kakakuPriceIntelligenceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kakakuPriceIntelligenceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kakaku-price-intelligence-to-canonical-parent.Merchant",
+          "objectTypeApiName": "Merchant",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKakaku",
-    "description": "Domain ontology for the Kakaku price-comparison platform, modeling merchants, products, offers, selector revisions, and price history to enable arbitrage detection and demand-supply matching.",
+    "description": "Domain ontology for the Kakaku price-comparison platform, governing merchant registration, product cataloging, offer ingestion, price-history tracking, selector-revision governance, and supply-demand",
     "displayName": "Kakaku Price Intelligence Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kakaku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
